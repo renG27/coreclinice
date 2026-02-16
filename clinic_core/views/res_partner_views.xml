@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_partner_form_clinic" model="ir.ui.view">
+        <field name="name">res.partner.form.clinic</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_partner_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='type']" position="before">
+                <field name="is_clinic_user" widget="boolean_toggle" 
+                       groups="clinic_core.group_clinic_manager"/>
+                <label for="is_clinic_user" string="Akun Klinik" 
+                       groups="clinic_core.group_clinic_manager"/>
+            </xpath>
+
+            <xpath expr="//notebook" position="inside">
+                <page string="Pasien &amp; Keluarga" name="medical_patients" autofocus="autofocus">
+                    <field name="patient_ids" context="{'default_guardian_partner_id': id}">
+                        <list string="Daftar Pasien" editable="bottom">
+                            <field name="nik"/>
+                            <field name="full_name"/>
+                            <field name="gender"/>
+                            <field name="date_of_birth"/>
+                            <field name="age_display" readonly="1"/>
+                            <field name="ihs_number" optional="hide"/>
+                        </list>
+                    </field>
+                    <p class="text-muted mt-2">
+                        *Daftar ini adalah pasien (anak/keluarga) yang dikelola oleh akun ini.
+                    </p>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <record id="view_res_partner_filter_clinic" model="ir.ui.view">
+        <field name="name">res.partner.select.clinic</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="base.view_res_partner_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='type_person']" position="after">
+                <separator/>
+                <filter string="Akun Klinik" name="clinic_users" domain="[('is_clinic_user','=',True)]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>

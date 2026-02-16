@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_clinic_clinic_form" model="ir.ui.view">
+        <field name="name">clinic.clinic.form</field>
+        <field name="model">clinic.clinic</field>
+        <field name="arch" type="xml">
+            <form string="Profil Klinik">
+                <header>
+                    <button name="action_sync_from_satusehat" 
+                            string="Sync Data from SATUSEHAT" 
+                            type="object" 
+                            class="oe_highlight" 
+                            icon="fa-refresh"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Verified" bg_color="bg-success" invisible="not is_synced"/>
+                    <widget name="web_ribbon" title="Not Synced" bg_color="bg-warning" invisible="is_synced"/>
+
+                    <div class="oe_title">
+                        <label for="name" class="oe_edit_only"/>
+                        <h1><field name="name" placeholder="Nama Klinik..."/></h1>
+                        <h3><field name="kode_sarana" placeholder="Kode Fasyankes (misal: 103xxxx)"/></h3>
+                    </div>
+
+                    <group>
+                        <group string="Identitas SATUSEHAT">
+                            <field name="kode_satusehat" readonly="1" force_save="1"/>
+                            <field name="is_synced" invisible="1"/>
+                        </group>
+                        <group string="Kontak dan Lokasi">
+                            <field name="phone"/>
+                            <field name="email"/>
+                            <span class="o_form_label o_td_label" name="address_name">
+                                <b>Alamat</b>
+                            </span>
+                            <div class="o_address_format">
+                                <field name="street" placeholder="Jalan..." class="o_address_street"/>
+                                <field name="city" placeholder="Kota/Kabupaten" class="o_address_city"/>
+                                <field name="state_code" placeholder="Provinsi" class="o_address_state"/>
+                            </div>
+                        </group>
+                    </group>
+                    
+                    <notebook>
+                        <page string="Koordinat &amp; Geofencing">
+                            <group>
+                                <group string="Lokasi GPS">
+                                    <field name="latitude"/>
+                                    <field name="longitude"/>
+                                </group>
+                                <group string="Konfigurasi Antrian">
+                                    <field name="checkin_radius" widget="integer"/>
+                                    <label for="checkin_radius" string="meter" class="oe_inline"/>
+                                </group>
+                            </group>
+                            <div class="alert alert-info" role="alert">
+                                <i class="fa fa-info-circle"/> Koordinat digunakan untuk fitur <b>Self Check-in</b>. 
+                                Pasien harus berada dalam radius <field name="checkin_radius"/> meter untuk terdeteksi sampai di lokasi.
+                            </div>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_clinic_config" model="ir.actions.act_window">
+        <field name="name">Profil Klinik</field>
+        <field name="res_model">clinic.clinic</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+          <p class="o_view_nocontent_smiling_face">
+            Belum ada profil klinik. Buat satu sekarang!
+          </p>
+        </field>
+    </record>
+</odoo>

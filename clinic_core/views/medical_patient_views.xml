@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_medical_patient_form" model="ir.ui.view">
+        <field name="name">medical.patient.form</field>
+        <field name="model">medical.patient</field>
+        <field name="arch" type="xml">
+            <form string="Data Pasien">
+                <header>
+                    <field name="is_verified" widget="boolean_toggle" groups="clinic_core.group_clinic_staff"/>
+                </header>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                    </div>
+                    <widget name="web_ribbon" title="Data Kurang Lengkap" bg_color="bg-danger" 
+                            invisible="is_data_complete == True"/>
+                    
+                    <widget name="web_ribbon" title="Verified" bg_color="bg-success" 
+                            invisible="is_verified == False"/>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="mrn" readonly="1"/>
+                        </h1>
+                        <h2>
+                            <field name="full_name" placeholder="Nama Lengkap Pasien"/>
+                        </h2>
+                    </div>
+
+                    <group>
+                        <group string="Identitas Utama">
+                            <field name="nik" placeholder="Isi NIK untuk melengkapi data"/> 
+                            <field name="gender" widget="radio" options="{'horizontal': true}"/>
+                            <field name="date_of_birth"/>
+                            <label for="age_display" string="Umur"/>
+                            <div class="o_row">
+                                <field name="age_display" readonly="1" class="fw-bold"/>
+                            </div>
+                        </group>
+                        <group string="Keluarga &amp; Akun">
+                            <field name="relationship"/>
+                            <field name="guardian_partner_id" 
+                                   string="Dikelola Oleh (Akun)"
+                                   readonly="1" force_save="1"/>
+                            <field name="phone" widget="phone"/>
+                            <field name="email" widget="email"/>
+                            <field name="ihs_number" invisible="not ihs_number"/>
+                            <field name="is_data_complete" invisible="1"/>
+                        </group>
+                        <group string="Alamat Lengkap">
+                            <label for="street" string="Alamat Domisili"/>
+                            <div class="o_address_format">
+                                <field name="street" placeholder="Jalan / RT / RW..." class="o_address_street"/>
+                                <field name="city" placeholder="Kota/Kabupaten" class="o_address_city"/>
+                            </div>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_medical_patient_list" model="ir.ui.view">
+        <field name="name">medical.patient.list</field>
+        <field name="model">medical.patient</field>
+        <field name="arch" type="xml">
+            <list string="Daftar Pasien" sample="1" 
+                  decoration-danger="is_data_complete == False"
+                  decoration-muted="is_verified == False">
+                <field name="mrn" decoration-bf="1"/>
+                <field name="full_name"/>
+                <field name="relationship"/>
+                <field name="gender" widget="badge" decoration-info="gender == 'male'" decoration-danger="gender == 'female'"/>
+                <field name="age_display" string="Umur"/>
+                <field name="is_data_complete" widget="boolean_toggle" string="Lengkap?"/>
+                <field name="guardian_partner_id" string="Akun Wali"/>
+            </list>
+        </field>
+    </record>
+    
+    <record id="view_medical_patient_search" model="ir.ui.view">
+        <field name="name">medical.patient.search</field>
+        <field name="model">medical.patient</field>
+        <field name="arch" type="xml">
+            <search string="Cari Pasien">
+                <field name="full_name"/>
+                <field name="mrn"/>
+                <field name="nik"/>
+                <field name="guardian_partner_id"/>
+                <separator/>
+                <filter string="Data Belum Lengkap" name="incomplete" domain="[('is_data_complete', '=', False)]"/>
+                <filter string="Belum Verifikasi" name="unverified" domain="[('is_verified', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter string="Wali / Akun" name="group_guardian" context="{'group_by': 'guardian_partner_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+</odoo>

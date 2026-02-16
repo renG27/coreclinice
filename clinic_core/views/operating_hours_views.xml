@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_operating_hours_list" model="ir.ui.view">
+        <field name="name">clinic.operating.hours.list</field>
+        <field name="model">clinic.operating.hours</field>
+        <field name="arch" type="xml">
+            <list string="Jam Operasional" editable="bottom" default_order="day_sequence">
+                <field name="day_sequence" invisible="1"/>
+                <field name="day_of_week"/>
+                <field name="open_time" widget="float_time" invisible="is_closed"/>
+                <field name="close_time" widget="float_time" invisible="is_closed"/>
+                <field name="is_closed" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_operating_hours" model="ir.actions.act_window">
+        <field name="name">Jam Operasional</field>
+        <field name="res_model">clinic.operating.hours</field>
+        <field name="view_mode">list</field>
+        <field name="help" type="html">
+          <p class="o_view_nocontent_smiling_face">
+            Atur jadwal buka tutup klinik di sini.
+          </p>
+        </field>
+    </record>
+    
+</odoo>

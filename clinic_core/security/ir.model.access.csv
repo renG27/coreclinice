@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_clinic_clinic_user,clinic.clinic.user,model_clinic_clinic,base.group_user,1,0,0,0
+access_clinic_clinic_manager,clinic.clinic.manager,model_clinic_clinic,group_clinic_manager,1,1,1,1
+access_clinic_operating_hours_user,clinic.operating.hours.user,model_clinic_operating_hours,base.group_user,1,0,0,0
+access_clinic_operating_hours_manager,clinic.operating.hours.manager,model_clinic_operating_hours,group_clinic_manager,1,1,1,1
+access_clinic_room_user,clinic.room.user,model_clinic_room,base.group_user,1,0,0,0
+access_clinic_room_staff,clinic.room.staff,model_clinic_room,group_clinic_staff,1,1,0,0
+access_clinic_room_manager,clinic.room.manager,model_clinic_room,group_clinic_manager,1,1,1,1
+access_medical_patient_user,medical.patient.user,model_medical_patient,group_clinic_user,1,1,1,0
+access_medical_patient_staff,medical.patient.staff,model_medical_patient,group_clinic_staff,1,1,1,0
+access_medical_patient_manager,medical.patient.manager,model_medical_patient,group_clinic_manager,1,1,1,1
+access_clinic_product_user,clinic.product.user,model_clinic_product,base.group_user,1,0,0,0
+access_clinic_product_manager,clinic.product.manager,model_clinic_product,group_clinic_manager,1,1,1,1

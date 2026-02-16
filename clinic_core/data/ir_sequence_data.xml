@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="seq_medical_patient" model="ir.sequence">
+            <field name="name">Medical Patient ID</field>
+            <field name="code">medical.patient</field>
+            <field name="prefix">MED/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+        <record id="seq_medical_patient_mrn" model="ir.sequence">
+            <field name="name">Medical Record Number</field>
+            <field name="code">medical.patient.mrn</field>
+            <field name="prefix">RM-%(y)s-</field> <field name="padding">5</field>
+            <field name="company_id" eval="False"/>
+        </record>
+    </data>
+</odoo>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="param_satusehat_env" model="ir.config_parameter">
+            <field name="key">satusehat.env</field>
+            <field name="value">dev</field>
+        </record>
+
+        <record id="param_satusehat_token_expiry" model="ir.config_parameter">
+            <field name="key">satusehat.token_expiry</field>
+            <field name="value">2000-01-01 00:00:00</field>
+        </record>
+
+        <record id="param_satusehat_org_id" model="ir.config_parameter">
+            <field name="key">satusehat.org_id</field>
+            <field name="value">BELUM_DISET</field>
+        </record>
+    </data>
+</odoo>

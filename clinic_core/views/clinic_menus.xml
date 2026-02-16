@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="clinic_root_menu"
+              name="Clinic Core"
+              web_icon="clinic_core,static/description/icon.png"
+              sequence="10"/>
+
+    <menuitem id="clinic_config_menu"
+              name="Konfigurasi"
+              parent="clinic_root_menu"
+              sequence="100"/>
+
+    <menuitem id="menu_clinic_profile"
+              name="Profil Klinik"
+              parent="clinic_config_menu"
+              action="action_clinic_config"
+              sequence="10"/>
+              
+    <menuitem id="menu_satusehat_settings"
+              name="Koneksi SATUSEHAT"
+              parent="clinic_config_menu"
+              action="action_clinic_config_settings"
+              sequence="99"/>
+    
+        
+    <menuitem id="menu_clinic_room"
+              name="Master Ruangan"
+              parent="clinic_config_menu" 
+              action="action_clinic_room"
+              sequence="30"/>
+
+    <menuitem id="menu_operating_hours"
+              name="Jam Operasional"
+              parent="clinic_config_menu"
+              action="action_operating_hours"
+              sequence="20"/>
+</odoo>
